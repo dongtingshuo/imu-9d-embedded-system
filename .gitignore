@@ -1,0 +1,24 @@
+.DS_Store
+
+# IDE and editor
+.vscode/
+**/.settings/
+
+# Build outputs
+**/Debug/
+**/Release/
+**/build/
+
+# Toolchain outputs
+**/*.o
+**/*.obj
+**/*.elf
+**/*.map
+**/*.hex
+**/*.bin
+**/*.axf
+**/*.d
+
+# Local temp
+**/*.bak
+**/*.tmp
