@@ -58,13 +58,13 @@ USB 连接后会出现 COM 口，可用串口工具或 VOFA+ 查看输出。
 ## Project Structure
 
 ```
-Doc/                 Datasheets and module docs
-source_code注释版/    STM32CubeIDE project
+docs/                Datasheets and module docs
+firmware/            STM32CubeIDE project
 ```
 
 ## Build
 
-使用 STM32CubeIDE 打开 `source_code注释版/IMU_9` 工程后直接编译与下载。
+使用 STM32CubeIDE 打开 `firmware/IMU_9` 工程后直接编译与下载。
 
 ## License
 
