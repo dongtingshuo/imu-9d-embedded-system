@@ -6,7 +6,7 @@
 #ifndef DATA_FILTER_H_
 #define DATA_FILTER_H_
 
-#include "main.h"
+#include <stdint.h>
 
 #define Pi 3.1415926f
 #define HP_CUT_FRQ 5
@@ -15,6 +15,7 @@
 
 void high_pass_filter(float in, float *out);
 void LowPassFilter_RC(float Vi, float *Vo);
+void bubblesort(int32_t *arr, uint8_t len);
 int16_t window_filter(int16_t data, int16_t *buf, uint8_t len);
 
 #endif /* DATA_FILTER_H_ */

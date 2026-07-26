@@ -6,9 +6,7 @@
 #ifndef KALMAN_FILTER_H_
 #define KALMAN_FILTER_H_
 
-#include "main.h"
-
-#define KALMAN_DT  0.001;
+#define KALMAN_DT  0.001f
 
 typedef struct
 {

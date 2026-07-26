@@ -142,17 +142,30 @@ void vofa_JustFloat_output(float s1, float s2, float s3, float s4)
 void usb_printf(const char *format, ...)
 {
     va_list args;           // 可变参数列表
-    uint32_t length;        // 格式化后的字符串长度
+    int formatted_length;   // 格式化后的字符串长度
     uint8_t buf[APP_TX_DATA_SIZE];  // 发送缓冲区
 
+    if (format == NULL)
+    {
+        return;
+    }
     // 开始处理可变参数
     va_start(args, format);
     // 格式化字符串到缓冲区
-    length = vsnprintf((char *)buf, APP_TX_DATA_SIZE, (char *)format, args);
+    formatted_length = vsnprintf((char *)buf, APP_TX_DATA_SIZE, format, args);
     // 结束可变参数处理
     va_end(args);
     // 通过USB CDC发送数据
-    CDC_Transmit_FS(buf, length);
+    if (formatted_length <= 0)
+    {
+        return;
+    }
+    size_t transmit_length = (size_t)formatted_length;
+    if (transmit_length >= sizeof(buf))
+    {
+        transmit_length = sizeof(buf) - 1U;
+    }
+    (void)CDC_Transmit_FS(buf, (uint16_t)transmit_length);
 }
 
 /**

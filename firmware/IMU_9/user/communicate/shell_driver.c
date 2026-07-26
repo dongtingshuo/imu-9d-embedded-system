@@ -28,14 +28,18 @@ static void parseCommand(shell_context_struct *context, const char* command) {
      // 命令字符串副本(用于字符串分割操作)
      char commandCopy[SHELL_BUFFER_SIZE+1];  // 复制命令，以便进行修改
      char *cmd_ptr;                          // 命令指针
-     char* argv[10] = {};                    // 参数数组
+	 char* argv[10] = {0};                   // 参数数组
 	 char* param=NULL;                       // 参数指针
 	 int valid_cmd=0;                        // 有效命令标志
 	 char* cmd_head;                         // 命令头指针
 	 const char *header="cmd";               // 默认命令头
 
      // 复制命令字符串到工作缓冲区
-     strcpy(commandCopy, command);
+     if (context == NULL || command == NULL)
+     {
+         return;
+     }
+     (void)snprintf(commandCopy, sizeof(commandCopy), "%s", command);
      // 命令表指针
      console_cmds_t *cmds=NULL;
 
@@ -46,7 +50,11 @@ static void parseCommand(shell_context_struct *context, const char* command) {
          }
 
      // 提取命令头(以空格分割的第一个词)
-     cmd_head = strtok(commandCopy, " ");  // 使用空格和换行符分割命令
+     cmd_head = strtok(commandCopy, " \t\r\n");
+     if (cmd_head == NULL)
+     {
+         return;
+     }
      // 验证命令头是否匹配(检查自定义头或默认"cmd"头)
      if((strcmp(shell_con->head,cmd_head)!=0)&&(strcmp(cmd_head,header)!=0))//
      {
@@ -58,11 +66,11 @@ static void parseCommand(shell_context_struct *context, const char* command) {
      }
 
      // 提取实际命令名(命令头后的第一个词)
-     char* cmd = strtok(NULL, " \r\n");  // 使用空格和换行符分割命令
-     // 检查命令中是否包含回车换行符
-     if(strstr(cmd,"\r\n"))
+     char* cmd = strtok(NULL, " \t\r\n");
+     if (cmd == NULL)
      {
-         // 处理回车换行符(当前为空实现)
+         usb_printf("Missing command.\r\n");
+         return;
      }
 
      // 获取命令表指针
@@ -85,7 +93,7 @@ static void parseCommand(shell_context_struct *context, const char* command) {
 				 int param_len=0;  // 参数计数器
 				 
 				 // 提取第一个参数
-				 param = strtok(NULL, " ");
+				 param = strtok(NULL, " \t\r\n");
 				 // 循环提取所有参数(最多9个)
 				 while((param!=NULL)&&(param_len<9))
 				 {
@@ -102,7 +110,7 @@ static void parseCommand(shell_context_struct *context, const char* command) {
 						 return;
 					 }
 					 // 提取下一个参数
-					 param = strtok(NULL, " ");
+					 param = strtok(NULL, " \t\r\n");
 				 }
 
 				 // 调用找到的命令函数，传入上下文、参数个数和参数数组
@@ -125,12 +133,13 @@ static void parseCommand(shell_context_struct *context, const char* command) {
 static int shell_driver_main_loop(uint8_t ch)
 {
 
-   shell_context.line[shell_context.c_pos++]=ch;
-   if(shell_context.c_pos>=SHELL_BUFFER_SIZE)
+   if (shell_context.c_pos >= SHELL_BUFFER_SIZE - 1U)
    {
 	   shell_context.c_pos=0;
 	   usb_printf("shell_driver_main_loop pos err \r\n");
+	   return -1;
    }
+   shell_context.line[shell_context.c_pos++]=ch;
 
    if(ch=='\n')//检测到换行符，增加\0
    {
@@ -169,8 +178,6 @@ void console_driver_init(bsp_console_parm *p_cnl_parm)
 
 
 }
-
-
 
 
 

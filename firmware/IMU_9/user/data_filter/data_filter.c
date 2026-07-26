@@ -17,11 +17,15 @@
  */
 void high_pass_filter(float in, float *out)
 {
+	if (out == NULL)
+	{
+		return;
+	}
 	float rc, coff;				// RC时间常数和滤波系数
 	static float in_p, out_p;	// 上一次的输入和输出值(静态变量保存历史值)
 
 	// 计算RC时间常数 (R*C = 1/(2*π*fc))
-	rc = 1.0 / 2.0 / Pi / HP_CUT_FRQ;
+	rc = 1.0f / 2.0f / Pi / (float)HP_CUT_FRQ;
 	// 计算滤波系数
 	coff = rc / (rc + 1 / SAMPLE_RATE);
 	// 高通滤波公式: y(k) = α * [x(k) - x(k-1) + y(k-1)]
@@ -42,7 +46,12 @@ void high_pass_filter(float in, float *out)
 void LowPassFilter_RC(float Vi, float *Vo)
 {
 	float CutFrq, RC, Cof1, Cof2;	// 截止频率、RC时间常数、滤波系数
-	static float	*Vo_p;			// 上一次输出值指针(静态变量)
+	static float previous_output = 0.0f;
+
+	if (Vo == NULL)
+	{
+		return;
+	}
 	
 	//低通滤波器参数设置，截止频率 = 2 Hz
 	CutFrq = 2.0f;
@@ -52,10 +61,10 @@ void LowPassFilter_RC(float Vi, float *Vo)
 	Cof1 = 1.0f/(1.0f+RC*SAMPLE_RATE);		// 输入系数
 	Cof2 = RC*SAMPLE_RATE/(1.0f+RC*SAMPLE_RATE);	// 反馈系数
 	// 低通滤波公式: y(k) = a1*x(k) + a2*y(k-1)
-	*Vo = Cof1 * (Vi) + Cof2 * (*Vo_p);
+	*Vo = Cof1 * Vi + Cof2 * previous_output;
 
 	// 更新历史输出值
-	*Vo_p = *Vo;
+	previous_output = *Vo;
 }
 
 /**
@@ -67,6 +76,10 @@ void LowPassFilter_RC(float Vi, float *Vo)
  */
 void bubblesort(int32_t *arr, uint8_t len) // 小--》大
 {
+	if (arr == NULL || len < 2U)
+	{
+		return;
+	}
 	int32_t temp;	// 临时变量用于交换
 	uint8_t i, j;	// 循环计数器
 	
@@ -89,7 +102,7 @@ void bubblesort(int32_t *arr, uint8_t len) // 小--》大
 
 /**
  * @brief  滑动窗口均值滤波器
-、 * @param  data 当前输入数据
+ * @param  data 当前输入数据
  * @param  buf  滑动窗口缓冲区指针
  * @param  len  窗口长度
  * @return int16_t 滤波后的输出值
@@ -97,6 +110,10 @@ void bubblesort(int32_t *arr, uint8_t len) // 小--》大
  */
 int16_t window_filter(int16_t data, int16_t *buf, uint8_t len)
 {
+	if (buf == NULL || len == 0U)
+	{
+		return data;
+	}
 	uint8_t i;		// 循环计数器
 	int32_t sum = 0;	// 累加和(使用32位防止溢出)
 
@@ -117,8 +134,6 @@ int16_t window_filter(int16_t data, int16_t *buf, uint8_t len)
 	sum /= len;
 
 	// 返回滤波结果
-	return sum;
+	return (int16_t)sum;
 }
-
-
 

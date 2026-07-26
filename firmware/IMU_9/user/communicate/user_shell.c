@@ -66,6 +66,9 @@ int cmd_cali(void *context, int argc, char **argv)
 /// @return
 int cmd_reset(void *context, int argc, char **argv)
 {
+    (void)context;
+    (void)argc;
+    (void)argv;
 // 在这里执行 read 命令的逻辑
 #if user_shell_debug
     shell_printf("cmd_reset...parm-num:%d\n", argc);
@@ -80,15 +83,23 @@ int cmd_reset(void *context, int argc, char **argv)
 
 int cmd_restore(void *context, int argc, char **argv)
 {
+    (void)context;
+    (void)argc;
+    (void)argv;
 // 在这里执行 read 命令的逻辑
 #if user_shell_debug
     shell_printf("cmd_reset...parm-num:%d\n", argc);
 #endif
 
     HAL_FLASH_Unlock();
-    FLASH_ErasePage(USER_FLASH_ADDR_START,1);
+    if (FLASH_ErasePage(USER_FLASH_ADDR_START,1) != 0)
+    {
+        HAL_FLASH_Lock();
+        shell_printf("restore failed\r\n");
+        return -1;
+    }
     HAL_Delay(5);
-    HAL_FLASH_Unlock();
+    HAL_FLASH_Lock();
     HAL_Delay(500);
     __disable_fault_irq();
     NVIC_SystemReset();
@@ -189,13 +200,20 @@ int cmd_version_read(void *context, int argc, char **argv)
 
 int cmd_modify_freq(void *context, int argc, char **argv)
 {
-
-	if (argc >= 1)
+	(void)context;
+	if (argc == 1 && argv != NULL && argv[0] != NULL)
 	{
-		imu_9.output_freq = atoi(argv[0]);
-
+		char *end = NULL;
+		unsigned long value = strtoul(argv[0], &end, 10);
+		if (end != argv[0] && *end == '\0' && value >= 1UL && value <= 65535UL)
+		{
+			imu_9.output_freq = (uint16_t)value;
+			shell_printf("output interval: %lu ms\r\n", value);
+			return 0;
+		}
 	}
-
+	shell_printf("usage: cmd freq <1-65535>\r\n");
+	return -1;
 }
 
 
@@ -222,7 +240,8 @@ void user_shell_init(void)
     strcpy(console_parm.head, addr_str);
 
     console_driver_init(&console_parm);
-    for (int i = 1; i < sizeof(cmds) / (sizeof(console_cmds_t)); i++) // 链表初始化
+    const size_t command_count = sizeof(cmds) / sizeof(cmds[0]);
+    for (size_t i = 1U; i < command_count; ++i) // 链表初始化
     {
         cmds[i - 1].argv1_tbl = &cmds[i];
     }
