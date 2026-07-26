@@ -10,6 +10,18 @@ English | 中文
 
 Demo video / 演示视频：<https://www.bilibili.com/video/BV1wr42157nD/?vd_source=4c57166c6142504cc135c2135bf9844e>
 
+> [!IMPORTANT]
+> **Provenance / 来源** — The firmware, module documentation, photographs, and
+> original project description are derived from
+> [EggplantPotatoes/imu_9_DSX](https://github.com/EggplantPotatoes/imu_9_DSX).
+> The upstream repository had no explicit open-source license when checked on
+> 2026-07-26. See [Third-party notices](THIRD_PARTY_NOTICES.md) and
+> [License](LICENSE) before reuse.
+>
+> 本仓库的固件、模组资料、图片与原始项目说明源自上述上游项目。截至
+> 2026-07-26，上游未声明明确的开源许可证；复用前请阅读
+> [第三方声明](THIRD_PARTY_NOTICES.md)与[许可说明](LICENSE)。
+
 ## Features / 功能特性
 
 - 9-DOF sensor fusion, with switchable 6-axis / 9-axis modes. / 九轴数据融合，可切换六轴/九轴模式。
@@ -72,6 +84,31 @@ firmware/            STM32CubeIDE project / STM32CubeIDE 工程
 
 Open `firmware/IMU_9` in STM32CubeIDE, then build and flash with the default workflow. / 使用 STM32CubeIDE 打开 `firmware/IMU_9` 工程后直接编译与下载。
 
-## License / 许可
+### Host-side algorithm checks / 主机侧算法检查
 
-MIT. See [LICENSE](LICENSE).
+The filter tests compile independently of STM32 HAL and run with strict warnings
+and sanitizers:
+
+滤波算法测试可脱离 STM32 HAL 编译，并启用严格警告与 sanitizer：
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DIMU_ENABLE_SANITIZERS=ON
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+## Contributing and security / 贡献与安全
+
+- [Contributing guide / 贡献指南](CONTRIBUTING.md)
+- [Security policy / 安全策略](SECURITY.md)
+
+## License and provenance / 许可与来源
+
+This repository has mixed provenance. The upstream-derived materials are **not**
+relicensed as MIT. Only original maintenance files described in
+[LICENSE](LICENSE) are MIT-licensed. See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution.
+
+本仓库包含不同来源的内容，源自上游的材料**不因本仓库而改为 MIT 许可**。
+仅 [LICENSE](LICENSE) 明确列出的原创维护文件采用 MIT；来源信息见
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

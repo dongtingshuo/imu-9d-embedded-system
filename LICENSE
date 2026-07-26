@@ -1,16 +1,47 @@
+License and third-party notice / 许可与第三方声明
+=================================================
+
+The firmware and hardware documentation in this repository are derived from
+EggplantPotatoes/imu_9_DSX:
+
+https://github.com/EggplantPotatoes/imu_9_DSX
+
+The upstream repository did not include an explicit open-source license when
+this notice was prepared on 2026-07-26. Consequently, the upstream-derived
+firmware, documentation, and media remain subject to their respective
+copyrights. This repository does not grant permission to use, copy, modify, or
+redistribute those materials beyond rights that may otherwise apply.
+
+Original maintenance files authored for this repository in 2026 by Dong
+Tingshuo—including the host-test harness, continuous-integration configuration,
+and changes explicitly identified as original—may be used under the MIT License
+below. This permission does not extend to upstream-derived content.
+
+上游固件与硬件资料来源：
+
+https://github.com/EggplantPotatoes/imu_9_DSX
+
+截至 2026-07-26，上游仓库未声明明确的开源许可证。因此，源自上游的固件、
+文档与媒体仍受各自著作权约束；本仓库不对这些材料授予额外的使用、复制、修改
+或再分发许可。
+
+由 Dong Tingshuo 于 2026 年为本仓库原创的维护文件（包括主机测试框架、持续
+集成配置以及明确标注为原创的改动）可按下列 MIT License 使用。该许可不覆盖
+任何源自上游的内容。
+
 MIT License
 
 Copyright (c) 2026 Dong Tingshuo
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
+of the original maintenance files described above (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice, this permission notice, and the scope limitation
+above shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

@@ -11,8 +11,6 @@
  */
 
 #include "kalman_filter.h"
-#include "imu_9.h"
-#include "math.h"
 
 // 卡尔曼滤波器状态节点（当前时刻和上一时刻）
 Kalman_node kalman_this_time, kalman_last_time;
@@ -32,17 +30,17 @@ float a;  // 地磁偏角α，需要根据地理位置查表获得
 void kalman_init(void)
 {
     // 地磁偏角初始化（需要根据实际地理位置设置）
-    a = -2.5;  // 地磁偏角α，通过查表得到，查表过程从略
+    a = -2.5f;  // 地磁偏角α，通过查表得到，查表过程从略
 
     // 初始化卡尔曼滤波器当前时刻参数
-    kalman_this_time.k = 0;                    // 卡尔曼增益初始值
-    kalman_this_time.p = 0;                    // 估计误差协方差初始值
-    kalman_this_time.q = 0.0001;               // 过程噪声协方差（经验值0.0025-0.003） 
+    kalman_this_time.k = 0.0f;                 // 卡尔曼增益初始值
+    kalman_this_time.p = 0.0f;                 // 估计误差协方差初始值
+    kalman_this_time.q = 0.0001f;              // 过程噪声协方差（经验值0.0025-0.003）
     kalman_this_time.r = 0.01f;                // 测量噪声协方差（经验值0.001）
 
     // 初始化卡尔曼滤波器上一时刻参数
-    kalman_last_time.k = 0;                    // 卡尔曼增益初始值
-    kalman_last_time.p = 1;                    // 估计误差协方差初始值（设为较大值）
+    kalman_last_time.k = 0.0f;                 // 卡尔曼增益初始值
+    kalman_last_time.p = 1.0f;                 // 估计误差协方差初始值（设为较大值）
     kalman_last_time.q = kalman_this_time.q;   // 继承过程噪声协方差
     kalman_last_time.r = kalman_this_time.r;   // 继承测量噪声协方差
     kalman_last_time.x = 0.0f;                 // 状态估计初始值（假定为地磁偏航角）
@@ -79,7 +77,7 @@ void loop_kalman(float gyro_z, float magYaw, float kalman_dt)
     
     // 步骤5：更新误差协方差
     // 更新后验估计误差协方差
-    kalman_this_time.p = (1 - kalman_this_time.k) * kalman_this_time.p;
+    kalman_this_time.p = (1.0f - kalman_this_time.k) * kalman_this_time.p;
     
     // 时间节点推进：将当前时刻数据保存为下一次迭代的历史数据
     kalman_last_time = kalman_this_time;       // 整体复制结构体

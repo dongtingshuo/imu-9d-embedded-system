@@ -148,6 +148,8 @@ void imu_init(void)
 	test_id_ag = acc_gyro_init();
 	// 初始化磁力计
     test_id_mag = mag_init();
+    (void)test_id_ag;
+    (void)test_id_mag;
 
     // 从Flash读取校准参数
     read_flash_information();
@@ -326,7 +328,6 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	// 定时器计数器，用于控制数据输出频率
 	static uint16_t TimerCount = 0;
 	// 磁力计偏航角测试变量
-	float mag_yaw_test;
 	// 检查是否为定时器2中断
 	if (htim == (&htim2))  //
 	{

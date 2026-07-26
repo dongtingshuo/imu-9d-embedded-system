@@ -1,0 +1,25 @@
+name: Firmware bug / 固件缺陷
+description: Report a reproducible firmware or host-algorithm problem / 报告可复现的固件或主机算法问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Hardware and revision / 硬件与版本
+      description: Include MCU, sensor revision, firmware commit, toolchain, and calibration state.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction / 复现步骤
+      description: Include commands, input/output, and logs with secrets removed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / 预期行为
+    validations:
+      required: true

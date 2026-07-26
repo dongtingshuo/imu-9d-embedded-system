@@ -5,6 +5,7 @@
 **/.settings/
 
 # Build outputs
+build*/
 **/Debug/
 **/Release/
 **/build/
